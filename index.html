@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسلكلي | Eslaakly - صارحني برسالة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Auth View -->
+        <div id="auth-view" class="glass-card hidden">
+            <h1>اسلكلي</h1>
+            <p class="subtitle">المكان الآمن للرسائل المجهولة</p>
+
+            <!-- Login Form -->
+            <div id="auth-login">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" name="username" required placeholder="user123">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" name="password" required placeholder="******">
+                    </div>
+                    <button type="submit" class="btn btn-primary">دخول</button>
+                    <button type="button" class="btn btn-secondary toggle-auth">ليس لديك حساب؟ سجل الآن</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="auth-register" class="hidden">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>اختر اسم مستخدم</label>
+                        <input type="text" name="username" required placeholder="user123">
+                    </div>
+                    <div class="form-group">
+                        <label>اختر كلمة مرور</label>
+                        <input type="password" name="password" required placeholder="******">
+                    </div>
+                    <button type="submit" class="btn btn-primary">تسجيل حساب جديد</button>
+                    <button type="button" class="btn btn-secondary toggle-auth">لديك حساب بالفعل؟ دخول</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="hidden">
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 id="user-welcome">أهلاً</h2>
+                    <button id="logout-btn" class="btn-action" style="background: rgba(255,50,50,0.2);">خروج</button>
+                </div>
+
+                <div class="text-center" style="margin-bottom: 30px;">
+                    <div class="avatar-placeholder">ME</div>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">شارك رابطك واستقبل المصارحات</p>
+                    <button id="copy-link-btn" class="btn btn-primary">نسخ رابط صفحتي</button>
+                </div>
+
+                <div class="messages-section">
+                    <h3
+                        style="margin-bottom: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+                        الرسائل الواردة</h3>
+                    <div id="message-list" class="message-list">
+                        <!-- Messages will depend here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Public Profile View -->
+        <div id="profile-view" class="hidden">
+            <div class="glass-card text-center">
+                <div id="profile-avatar" class="avatar-placeholder">?</div>
+                <h2 id="profile-name" style="margin-bottom: 10px;">...</h2>
+                <p class="subtitle">اكتب رسالة مجهولة، لن يعرف أحد هويتك</p>
+
+                <form id="message-form">
+                    <div class="form-group">
+                        <textarea name="content" required placeholder="اكتب رسالتك هنا بكل صراحة..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إرسال المصارحة</button>
+                </form>
+
+                <div style="margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">تريد استقبال رسائل أيضاً؟</p>
+                    <a href="index.html" class="btn btn-secondary"
+                        style="display: block; text-decoration: none; margin-top: 10px;">سجل في اسلكلي مجاناً</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="admin-view" class="hidden">
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>لوحة التحكم</h2>
+                    <button id="admin-logout-btn" class="btn-action"
+                        style="background: rgba(255,50,50,0.2);">خروج</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div id="stat-users" class="stat-number">0</div>
+                        <div class="stat-label">المستخدمين</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-messages" class="stat-number">0</div>
+                        <div class="stat-label">الرسائل</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">المستخدمين المسجلين</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المستخدم</th>
+                                <th>تاريخ الانضمام</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-list">
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">آخر الرسائل</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>إلى</th>
+                                <th>الرسالة</th>
+                                <th>التاريخ</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-messages-list">
+                            <!-- Messages will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
